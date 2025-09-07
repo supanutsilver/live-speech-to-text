@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: live-speech-translator
+
+openai:
+  api:
+    key: ${OPENAI_API_KEY:}
+  translate:
+    model: ${OPENAI_TRANSLATE_MODEL:gpt-4o-mini}
+  stt:
+    model: ${OPENAI_STT_MODEL:whisper-1}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  session:
+    max-minutes: ${MAX_SESSION_MINUTES:30}
+    max-concurrent: ${MAX_CONCURRENT_SESSIONS:10}
+
+logging:
+  level:
+    com.translator: DEBUG
+    reactor.netty: INFO

@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_TRANSLATE_MODEL=${OPENAI_TRANSLATE_MODEL:-gpt-4o-mini}
+      - OPENAI_STT_MODEL=${OPENAI_STT_MODEL:-whisper-1}
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173,http://frontend:5173
+      - MAX_SESSION_MINUTES=${MAX_SESSION_MINUTES:-30}
+      - MAX_CONCURRENT_SESSIONS=${MAX_CONCURRENT_SESSIONS:-10}
+    networks:
+      - translator-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_WS_URL=ws://localhost:8080/ws/translate
+    depends_on:
+      - backend
+    networks:
+      - translator-network
+
+networks:
+  translator-network:
+    driver: bridge
